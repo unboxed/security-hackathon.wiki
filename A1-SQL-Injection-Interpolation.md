@@ -62,3 +62,40 @@ Look up group_concat and how to use it: https://docs.data.world/documentation/sq
 
 Look at changing the `&field%5Buser_agent%5D=` part in the intercepted request. 
 
+# Close the gap
+
+To resolve this issue, do not interpolate user-provided input into SQL queries. However, it is always a good idea to create a whitelist of acceptable values when writing any code that is intended to be powerful and very flexible but that also leverages user-input to make these potentially security-impacting decisions. Within the Analytics model, we have a method called parse_field:
+
+```ruby
+  def self.parse_field(field)
+   valid_fields = ["ip_address", "referrer", "user_agent"]
+ 
+   if valid_fields.include?(field)
+     field
+   else
+     "1"
+   end
+  end
+```
+
+When used properly, this method prevents anything that does not match those items in the valid_fields array from reaching the SQL query. For example, within the admin controller we can prevent anything that does not match that white-list from inclusion into the query by doing the following:
+
+```ruby
+  def analytics
+    if params[:field].nil?
+      fields = "*"
+    else
+     fields = params[:field].map {|k,v| Analytics.parse_field(k) }.join(",")
+    end
+
+    if params[:ip]
+      @analytics = Analytics.hits_by_ip(params[:ip], fields)
+    else
+      @analytics = Analytics.all
+    end
+    render "layouts/admin/_analytics"
+  end
+```
+
+Effectively, we've changed any malicious data provided by the user into the number '1' by leveraging the above code.
+
