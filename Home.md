@@ -1,1 +1,3 @@
-Welcome to the security-hackathon wiki!
+Welcome to the Security Hackathon wiki!
+
+
