@@ -31,7 +31,8 @@ Within app/controllers/users_controller.rb
   end
 ```
 
-# Learn how to manipulate params
+# Attack
+## Learn how to manipulate params
 
 You will need to use an intercepting proxy or otherwise modify the request prior to it being received by the application. 
 
@@ -39,7 +40,7 @@ Some suggestions for apps you can use:
 1. Postman - this has a visual interface. [Download here](https://www.getpostman.com/apps)
 2. mitmproxy - this is a terminal based tool. [Download here](https://mitmproxy.org/)
 
-### Login using these credentials: 
+### Login as a regular user
 
 Username: `ken@metacorp.com`
 
@@ -76,3 +77,20 @@ Look up the OR clause for SQL: https://www.w3schools.com/sql/trysql.asp?filename
 
 Look up SQL injection to see what the syntax would look like: https://www.w3schools.com/sql/sql_injection.asp
 
+# Close the gap
+
+How should we fix the original flawed code so that we plug this hole for good? 
+
+## Meet parametrized queries 
+
+Parameterized queries separate the SQL Query from the dynamic and often untrusted data. You could replace the string interpolated value with the following query and effectively separate the query from untrusted data:
+
+```ruby 
+  User.where("id = ?", params[:user][:user_id]).first
+```
+
+Or more idiomatically in Rails:
+
+```ruby
+  User.find(id: params[:user][:user_id])
+```
