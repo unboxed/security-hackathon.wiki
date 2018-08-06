@@ -1,3 +1,3 @@
-[SQL Injection Concatenation](./SQL-Injection-Concatentation)
+[SQL Injection Concatenation](./A1-SQL-Injection-Concatentation)
 
-[SQL Injection Interpolation & Scope](./SQL-Injection-Interpolation)
+[SQL Injection Interpolation & Scope](./A1-SQL-Injection-Interpolation)
