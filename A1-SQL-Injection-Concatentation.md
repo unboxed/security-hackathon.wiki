@@ -92,5 +92,5 @@ Parameterized queries separate the SQL Query from the dynamic and often untruste
 Or more idiomatically in Rails:
 
 ```ruby
-  User.find(id: params[:user][:user_id])
+  User.find(params[:user][:user_id])
 ```
