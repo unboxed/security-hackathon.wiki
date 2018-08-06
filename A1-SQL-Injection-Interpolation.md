@@ -24,20 +24,19 @@ class Analytics < ActiveRecord::Base
 Additionally, within app/controllers/admin_controller.rb:
 
 ```ruby
-def analytics
-  if params[:field].nil?
-    fields = "*"
-  else
-    fields = params[:field].map {|k,v| k }.join(",")
-  end
+def check_field
+  params[:field].nil? ? "*" : params[:field].map {|k,v| k }.join(",")
+end 
 
-  if params[:ip]
-    @analytics = Analytics.hits_by_ip(params[:ip], fields)
-  else
-    @analytics = Analytics.all
-  end
-  render "layouts/admin/_analytics"
+def check_ip(fields)
+  params[:ip] ? Analytics.hits_by_ip(params[:ip], fields) : Analytics.all
 end
+
+def analytics
+  fields = check_field
+  @analytics = check_ip(fields)
+  render "layouts/admin/_analytics"
+end 
 ```
 
 Within the controller we call the method hits_by_ip. This method is actually a scope as highlighted (above) in the Analytics model. The field object, defined within the controller, represents user-input that is intended to control the column returned by the SQL query. The field object represents the HTTP Request's parameter key. So this means we can control at least a portion of the query. Due to the fact that this input is used as an interpolated value within the query string, we have control over a larger portion of the query.
@@ -81,18 +80,17 @@ To resolve this issue, do not interpolate user-provided input into SQL queries. 
 When used properly, this method prevents anything that does not match those items in the valid_fields array from reaching the SQL query. For example, within the admin controller we can prevent anything that does not match that white-list from inclusion into the query by doing the following:
 
 ```ruby
-  def analytics
-    if params[:field].nil?
-      fields = "*"
-    else
-     fields = params[:field].map {|k,v| Analytics.parse_field(k) }.join(",")
-    end
+  def check_field
+    params[:field].nil? ? "*" : params[:field].map {|k,v| Analytics.parse_field(k) }.join(",")
+  end 
 
-    if params[:ip]
-      @analytics = Analytics.hits_by_ip(params[:ip], fields)
-    else
-      @analytics = Analytics.all
-    end
+  def check_ip(fields)
+    params[:ip] ? Analytics.hits_by_ip(params[:ip], fields) : Analytics.all
+  end  
+
+  def analytics
+    fields = check_fields
+    @analytics = check_ip(fields)
     render "layouts/admin/_analytics"
   end
 ```
