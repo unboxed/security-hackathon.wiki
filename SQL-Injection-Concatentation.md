@@ -46,7 +46,7 @@ Username: `ken@metacorp.com`
 
 Password: `citrusblend`
 
-These credentials are for a regular user. We're going to attempt to update the password to the admin user instead of our user by looking up a user with the `admin` column set to true. 
+These credentials are for a regular user. We're going to attempt to update the password to the `admin` user instead of ours by looking up a user with the `admin` column set to true. 
 
 Take a look again at how we look up the user in `app/controllers/users_controller.rb`. Could we insert something in `User.where("id = '#{params[:user][:id]}'")[0]` to retrieve a user with the `admin` column set to 't'? (t for true). 
 
