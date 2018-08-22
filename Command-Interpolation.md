@@ -46,4 +46,4 @@ The command injection vulnerability is introduced when the user-supplied input (
 
 # Hint
 
-Let's create a backup when uploading a file, wonder how they are naming it?
+Let's create a backup when uploading a file. We wonder how they are naming it...
