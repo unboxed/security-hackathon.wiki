@@ -46,7 +46,7 @@ The command injection vulnerability is introduced when the user-supplied input (
 
 # Hint
 
-Let's create a backup when uploading a file. We wonder what they are naming it...
+Let's create a backup when uploading a file. What could they be naming this backup? 
 
 # Close the gap 
 
