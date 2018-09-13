@@ -14,11 +14,11 @@ Please see your list of challenges below:
 
 [2.1 Credential Enumeration](./2.1-Credential-Enumeration)
 
-# XSS
+# 3. XSS
 
 [3.1 Cross Site Scripting](./3.1-Cross-Site-Scripting)
 
-# IDOR
+# 4. IDOR
 
 [4.1 Insecure Direct Object Reference](./4.1-Insecure-Direct-Object-Reference)
 
