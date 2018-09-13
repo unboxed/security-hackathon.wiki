@@ -13,3 +13,8 @@ Please see your list of challenges below:
 # 2. Broken Authentication and Session Management
 
 [2.1 Credential Enumeration](./2.1-Credential-Enumeration)
+
+# XSS
+
+[3.1 Cross Site Scripting](./3.1-Cross-Site-Scripting)
+
